@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-uk="Місячне Сяйво" data-en="Moonlit Radiance">Місячне Сяйво</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Pacifico&family=Montserrat:wght@400;700&family=Monoton&family=Seymour+One&display=swap" rel="stylesheet">
+    <style>
+        /* Общие переменные для цветов */
+        :root {
+            --bright-yellow: #FFFF00;
+            --sparkle-gold: #FFD700;
+            --accent-pink: #FF69B4;
+            --dark-purple: #8A2BE2;
+            --text-dark-readable: #2C2C2C;
+            --text-light: #fff;
+            --yellow-h2: #FFD700;
+        }
+
+        /* Основные стили страницы */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark-readable);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-image: url('background_2.jpg'); /* Новый фон */
+            background-size: cover;
+            background-position: top left; /* Размещаем фон в верхнем левом углу */
+            background-attachment: fixed;
+            background-color: #2e0854;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 4rem; /* Отступ для кнопки/футера */
+        }
+
+        /* Эффект блёсток на фоне */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="%23FFFFFF" opacity="0.3"/></svg>');
+            background-size: 15px 15px;
+            opacity: 0.8;
+            animation: sparkleBackground 25s infinite linear;
+            z-index: -1;
+        }
+        @keyframes sparkleBackground {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Дополнительный слой для "ауры" света */
+        body::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(255, 255, 200, 0.4) 0%, transparent 60%);
+            animation: lightAura 10s infinite ease-in-out;
+            z-index: -2;
+        }
+        @keyframes lightAura {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Шапка сайта */
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Кнопки переключения языка */
+        .language-switcher {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10;
+        }
+        .language-switcher button {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--sparkle-gold);
+            padding: 8px 12px;
+            margin-left: 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-dark-readable);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .language-switcher button:hover {
+            background-color: var(--bright-yellow);
+            transform: translateY(-2px);
+        }
+        .language-switcher button.active {
+            background-color: var(--sparkle-gold);
+            color: white;
+            border-color: var(--accent-pink);
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 1rem;
+            width: 150px; /* Уменьшим размер логотипа для внутренних страниц */
+            height: auto;
+            animation: logoAnimation 8s infinite ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.7));
+        }
+
+        @keyframes logoAnimation {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Изменения в стилях заголовка */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            color: var(--sparkle-gold);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            text-shadow:
+                -2px -2px 0px rgba(0,0,0,0.5), 2px 2px 0px rgba(0,0,0,0.5),
+                0 0 15px var(--sparkle-gold), 0 0 25px rgba(255,255,255,0.6);
+            animation: fadeIn 1.5s ease-out;
+            /* Скрываем заголовок */
+            display: none;
+        }
+
+        /* Стили для иконки-разделителя */
+        .title-separator {
+            font-size: 3rem;
+            margin-top: 1rem;
+            animation: pulse 2s infinite;
+            color: var(--accent-pink);
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--yellow-h2);
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            margin-top: 1rem;
+            position: relative;
+            font-weight: 700;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--sparkle-gold);
+            animation: slideInUp 1.2s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .product-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .product-detail img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--accent-pink);
+            transition: transform 0.3s ease-in-out;
+        }
+        .product-detail img:hover {
+            transform: scale(1.03);
+        }
+
+        .product-info {
+            text-align: center;
+        }
+        .product-info p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .product-info .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-pink);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            margin-top: 1rem;
+            animation: sparkle 2.5s infinite alternate;
+        }
+
+        /* Кнопка заказа */
+        .order-btn-detail {
+            display: inline-block;
+            width: 280px;
+            padding: 15px 30px;
+            background-color: var(--accent-pink);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+            border: 3px solid var(--sparkle-gold);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease-in-out;
+            margin-top: 2rem;
+        }
+        .order-btn-detail:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.8);
+            background-color: #FF80CC;
+        }
+
+        /* Кнопка "Назад" */
+        .back-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 10px 20px;
+            background-color: rgba(120, 0, 190, 0.8);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid var(--dark-purple);
+        }
+        .back-btn:hover {
+            background-color: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: auto;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            .container { padding: 1.5rem; margin: 1rem auto; }
+            .product-info p { font-size: 1.1rem; }
+            .product-info .price { font-size: 1.5rem; padding: 8px 15px; }
+            .order-btn-detail { width: 90%; font-size: 1.2rem; padding: 12px 25px; }
+            .logo { width: 100px; }
+            .language-switcher { top: 0.5rem; right: 0.5rem; }
+            .title-separator { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .product-info p { font-size: 1rem; }
+            .product-info .price { font-size: 1.3rem; }
+            .order-btn-detail { font-size: 1.1rem; padding: 10px 20px; }
+            .language-switcher button { padding: 5px 8px; font-size: 0.9rem; }
+            .title-separator { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="language-switcher">
+            <button class="lang-btn active" data-lang="uk">УКР</button>
+            <button class="lang-btn" data-lang="en">ENG</button>
+        </div>
+        <img src="sun_logo.png" alt="Логотип Ловець Сонця" class="logo">
+        <h1 data-uk="Деталі товару" data-en="Product Details">Деталі товару</h1>
+        <div class="title-separator" data-uk="✨" data-en="✨">✨</div>
+    </header>
+
+    <div class="container">
+        <div class="product-detail">
+            <h2 data-uk="Місячне Сяйво 🌙" data-en="Moonlit Radiance 🌙">Місячне Сяйво 🌙</h2>
+            <img src="misyachne-siaivo.jpg" alt="Ловець сонця Місячне Сяйво">
+            <div class="product-info">
+                <p data-uk="Елегантний ловець сонця, що імітує ніжне сяйво місяця. Ідеально підходить для створення спокійної та затишної атмосфери. " data-en="An elegant suncatcher that mimics the gentle glow of the moon. Perfect for creating a calm and cozy atmosphere.">
+                    Елегантний ловець сонця, що імітує ніжне сяйво місяця. Ідеально підходить для створення спокійної та затишної атмосфери.
+                </p>
+                <p data-uk="Склад: кристали K9, металеві елементи." data-en="Composition: K9 crystals, metal elements.">
+                    Склад: кристали K9, металеві елементи.
+                </p>
+                <p class="price" data-uk="Ціна: 150 грн" data-en="Price: 150 UAH">Ціна: 150 грн</p>
+                <a href="https://t.me/suncatch" target="_blank" class="order-btn-detail" data-uk="Замовити Місячне Сяйво 💖" data-en="Order Moonlit Radiance 💖">
+                    Замовити Місячне Сяйво 💖
+                </a>
+                <a href="index.html" class="back-btn" data-uk="Повернутися до головної" data-en="Back to Home">
+                    Повернутися до головної
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p data-uk="&copy; 2025 Eva's Suncatchers. Всі права захищено." data-en="&copy; 2025 Eva's Suncatchers. All Rights Reserved.">&copy; 2025 Eva's Suncatchers. Всі права захищено.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const elementsToTranslate = document.querySelectorAll('[data-uk], [data-en], title');
+
+            function setLanguage(lang) {
+                document.documentElement.lang = lang;
+
+                elementsToTranslate.forEach(element => {
+                    if (element.tagName === 'TITLE') {
+                        element.textContent = element.getAttribute(`data-${lang}`);
+                    } else if (element.hasAttribute(`data-${lang}`)) {
+                        element.textContent = element.getAttribute(`data-${lang}`);
+                    }
+                });
+
+                langButtons.forEach(btn => {
+                    if (btn.dataset.lang === lang) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                localStorage.setItem('selectedLang', lang);
+            }
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    setLanguage(button.dataset.lang);
+                });
+            });
+
+            const savedLang = localStorage.getItem('selectedLang') || 'uk';
+            setLanguage(savedLang);
+        });
+    </script>
+
+</body>
+</html>

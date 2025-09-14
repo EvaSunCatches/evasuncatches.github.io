@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ловець сонця магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Pacifico&family=Montserrat:wght@400;700&family=Monoton&family=Seymour+One&display=swap" rel="stylesheet">
+    <style>
+        /* Общие переменные для цветов */
+        :root {
+            --bright-yellow: #FFFF00;
+            --sparkle-gold: #FFD700;
+            --accent-pink: #FF69B4;
+            --dark-purple: #8A2BE2;
+            --text-dark-readable: #2C2C2C;
+            --text-light: #fff;
+            --yellow-h2: #FFD700;
+        }
+
+        /* Основные стили страницы */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark-readable);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Для десктопов */
+            background-color: #2e0854;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 8rem;
+        }
+
+        /* Эффект блёсток на фоне */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="%23FFFFFF" opacity="0.3"/></svg>');
+            background-size: 15px 15px;
+            opacity: 0.8;
+            animation: sparkleBackground 25s infinite linear;
+            z-index: -1;
+        }
+        @keyframes sparkleBackground {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Дополнительный слой для "ауры" света */
+        body::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(255, 255, 200, 0.4) 0%, transparent 60%);
+            animation: lightAura 10s infinite ease-in-out;
+            z-index: -2;
+        }
+        @keyframes lightAura {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Шапка сайта */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 2rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Логотип */
+        .logo {
+            display: block;
+            margin: 0 auto 1rem;
+            width: 300px;
+            height: auto;
+            animation: logoAnimation 8s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.8)) drop-shadow(0 0 20px rgba(255,255,255,0.5));
+        }
+
+        /* Анимация для логотипа (вращение + зум) */
+        @keyframes logoAnimation {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            50% { transform: scale(1) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Стили для заголовка сайта */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6.5rem;
+            color: var(--sparkle-gold);
+            margin-bottom: 0.5rem;
+            line-height: 0.9;
+            position: relative;
+            display: inline-block;
+            text-shadow:
+                -4px -4px 0px rgba(0,0,0,0.6), 4px 4px 0px rgba(0,0,0,0.6),
+                -8px -8px 8px var(--bright-yellow), 8px 8px 8px var(--bright-yellow),
+                0 0 20px var(--sparkle-gold), 0 0 35px rgba(255,255,255,0.7),
+                inset 0 0 15px rgba(255,255,255,0.8);
+            animation: bounceIn 2s ease-out, sparkleTextUKR 3s infinite alternate, zoomInOut 5s infinite;
+        }
+
+        /* Анимация для зума h1 */
+        @keyframes zoomInOut {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Анимация для проходящего луча */
+        h1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transform: skewX(-20deg);
+            z-index: 2;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 150%; }
+        }
+
+        /* Анимация для разлетающихся искр */
+        @keyframes shootingSparkle {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            80% { transform: translate(var(--sparkle-x), var(--sparkle-y)) scale(1.2); opacity: 0; }
+            100% { transform: translate(var(--sparkle-x), var(--sparkle-y)) scale(1.2); opacity: 0; }
+        }
+
+        h1::before {
+            content: '✨';
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: none;
+            animation: shootingSparkle 3s infinite ease-out;
+            z-index: 3;
+            --sparkle-x: -100px;
+            --sparkle-y: -50px;
+            top: 20%;
+            left: 0;
+            animation-delay: 0.5s;
+            transform: rotate(-20deg);
+            color: var(--accent-pink);
+        }
+
+        h1 .sun-sparkle::after {
+            content: '💎';
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: none;
+            animation: shootingSparkle 3s infinite ease-out;
+            z-index: 3;
+            --sparkle-x: 100px;
+            --sparkle-y: -60px;
+            top: 15%;
+            right: 0;
+            animation-delay: 1.5s;
+            transform: rotate(30deg);
+            color: #ADD8E6;
+        }
+
+        .shop-text {
+            display: block;
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            margin-top: 0.2rem;
+            animation: fadeIn 2s ease-in-out;
+            position: relative;
+            z-index: 1;
+            color: #ffd700;
+            text-shadow:
+                -2px -2px 0px #000,
+                2px 2px 0px #000,
+                0 0 10px #fff,
+                0 0 20px #ffea00;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3) translateY(-80px); }
+            60% { opacity: 1; transform: scale(1.1) translateY(10px); }
+            80% { transform: scale(0.95) translateY(-5px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+        @keyframes sparkleTextUKR {
+            0% { text-shadow: -4px -4px 0px rgba(0,0,0,0.6), 4px 4px 0px rgba(0,0,0,0.6), -8px -8px 8px var(--bright-yellow), 8px 8px 8px var(--bright-yellow), 0 0 20px var(--sparkle-gold), 0 0 35px rgba(255,255,255,0.7), inset 0 0 15px rgba(255,255,255,0.8); }
+            50% { text-shadow: -4px -4px 0px rgba(0,0,0,0.8), 4px 4px 0px rgba(0,0,0,0.8), -10px -10px 10px var(--sparkle-gold), 10px 10px 10px var(--sparkle-gold), 0 0 30px var(--bright-yellow), 0 0 50px rgba(255,255,255,0.9), inset 0 0 20px rgba(255,255,255,0.9); }
+            100% { text-shadow: -4px -4px 0px rgba(0,0,0,0.6), 4px 4px 0px rgba(0,0,0,0.6), -8px -8px 8px var(--bright-yellow), 8px 8px 8px var(--bright-yellow), 0 0 20px var(--sparkle-gold), 0 0 35px rgba(255,255,255,0.7), inset 0 0 15px rgba(255,255,255,0.8); }
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--yellow-h2);
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            margin-top: 4rem;
+            position: relative;
+            font-weight: 700;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        h2::after {
+            content: '✨';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        .about-section p {
+            max-width: 800px;
+            margin: 2rem auto;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.7);
+            color: rgba(44, 44, 44, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+            text-align: center;
+            border: 2px solid var(--sparkle-gold);
+            animation: fadeIn 2s ease-in-out;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3.5rem;
+            perspective: 1000px;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.08) rotateY(5deg) rotateX(2deg);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            animation: itemRotateGlow 10s infinite linear;
+            border-radius: 20px;
+        }
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+            color: var(--text-light);
+            padding: 1.5rem 1rem 1rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            height: 100%;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+        .gallery-item:hover .item-info {
+            transform: translateY(0);
+        }
+        .item-info h3 {
+            margin-top: auto;
+            margin-bottom: 0.7rem;
+            font-size: 1.6rem;
+            color: var(--sparkle-gold);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+            line-height: 1.2;
+        }
+
+        .item-info .price {
+            font-weight: bold;
+            color: var(--accent-pink);
+            background: rgba(255, 255, 255, 0.98);
+            padding: 8px 15px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            animation: sparkle 2.5s infinite alternate;
+        }
+        @keyframes sparkle {
+            0% { box-shadow: 0 0 5px var(--sparkle-gold), 0 0 10px var(--sparkle-gold), 0 0 15px var(--sparkle-gold); }
+            50% { box-shadow: 0 0 15px var(--bright-yellow), 0 0 25px var(--bright-yellow), 0 0 35px var(--bright-yellow); }
+            100% { box-shadow: 0 0 5px var(--sparkle-gold), 0 0 10px var(--sparkle-gold), 0 0 15px var(--sparkle-gold); }
+        }
+
+        /* Новый контейнер для центрирования и ФИКСАЦИИ кнопки */
+        .button-container {
+            width: 100%;
+            text-align: center;
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+
+        /* Обновленные стили для самой кнопки */
+        .telegram-btn {
+            display: inline-block;
+            width: 320px;
+            max-width: 90%;
+            padding: 18px 35px;
+            background-color: var(--accent-pink);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.7);
+            border: 4px solid var(--sparkle-gold);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .telegram-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 45px rgba(255, 105, 180, 0.9);
+            background-color: #FF80CC;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark-purple);
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: auto;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Кнопки переключения языка */
+        .language-switcher {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10;
+        }
+        .language-switcher button {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--sparkle-gold);
+            padding: 8px 12px;
+            margin-left: 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-dark-readable);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .language-switcher button:hover {
+            background-color: var(--bright-yellow);
+            transform: translateY(-2px);
+        }
+        .language-switcher button.active {
+            background-color: var(--sparkle-gold);
+            color: white;
+            border-color: var(--accent-pink);
+        }
+        /* Анимации для английского и украинского заголовков */
+        @keyframes sparkleTextUKR {
+            0% { text-shadow: -4px -4px 0px rgba(0,0,0,0.6), 4px 4px 0px rgba(0,0,0,0.6), -8px -8px 8px var(--bright-yellow), 8px 8px 8px var(--bright-yellow), 0 0 20px var(--sparkle-gold), 0 0 35px rgba(255,255,255,0.7), inset 0 0 15px rgba(255,255,255,0.8); }
+            50% { text-shadow: -4px -4px 0px rgba(0,0,0,0.8), 4px 4px 0px rgba(0,0,0,0.8), -10px -10px 10px var(--sparkle-gold), 10px 10px 10px var(--sparkle-gold), 0 0 30px var(--bright-yellow), 0 0 50px rgba(255,255,255,0.9), inset 0 0 20px rgba(255,255,255,0.9); }
+            100% { text-shadow: -4px -4px 0px rgba(0,0,0,0.6), 4px 4px 0px rgba(0,0,0,0.6), -8px -8px 8px var(--bright-yellow), 8px 8px 8px var(--bright-yellow), 0 0 20px var(--sparkle-gold), 0 0 35px rgba(255,255,255,0.7), inset 0 0 15px rgba(255,255,255,0.8); }
+        }
+        @keyframes sparkleTextENG {
+            0% { text-shadow: 3px 3px 0px rgba(0,0,0,0.5), 5px 5px 0px var(--bright-yellow), 8px 8px 10px rgba(0,0,0,0.7), 0 0 20px var(--bright-yellow), 0 0 35px rgba(255,255,255,0.8); }
+            50% { text-shadow: 3px 3px 0px rgba(0,0,0,0.7), 6px 6px 0px var(--sparkle-gold), 10px 10px 15px rgba(0,0,0,0.9), 0 0 30px var(--sparkle-gold), 0 0 50px rgba(255,255,255,1); }
+            100% { text-shadow: 3px 3px 0px rgba(0,0,0,0.5), 5px 5px 0px var(--bright-yellow), 8px 8px 10px rgba(0,0,0,0.7), 0 0 20px var(--bright-yellow), 0 0 35px rgba(255,255,255,0.8); }
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll; /* Оптимизация для мобильных устройств */
+            }
+            body::before, body::after {
+                display: none; /* Отключаем ресурсоёмкие анимации на мобильных */
+            }
+            h1 { font-size: 3.5rem; }
+            .shop-text { font-size: 2rem; }
+            h2 { font-size: 2.2rem; }
+            .about-section p { font-size: 1.1rem; padding: 1.5rem; }
+            .gallery { grid-template-columns: 1fr; }
+            .telegram-btn { width: 90%; font-size: 1.2rem; padding: 15px 25px; }
+            .button-container { bottom: 1rem; }
+            .logo { width: 100px; }
+            .language-switcher { top: 0.5rem; right: 0.5rem; }
+            /* Уменьшаем размер искр на мобильных */
+            h1::before, h1::after {
+                font-size: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2.8rem; }
+            .shop-text { font-size: 1.6rem; }
+            h2 { font-size: 1.8rem; }
+            .about-section p { font-size: 1rem; padding: 1rem; }
+            .gallery-item { border-radius: 15px; }
+            .language-switcher button { padding: 5px 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="language-switcher">
+            <button class="lang-btn active" data-lang="uk">УКР</button>
+            <button class="lang-btn" data-lang="en">ENG</button>
+        </div>
+        <img src="sun_logo.png" alt="Логотип Ловець Сонця" class="logo">
+        <h1 data-uk="Ловець сонця" data-en="SUNCATCHER">
+            Ловець сонця
+            <span class="shop-text" data-uk="магазин" data-en="shop">магазин</span>
+            <span class="sun-sparkle"></span>
+        </h1>
+    </header>
+
+    <div class="container">
+        <section class="about-section">
+            <h2 data-uk="Привіт! 👋" data-en="Hello! 👋">Привіт! 👋</h2>
+            <p data-uk="Мене звати Єва, і мені 11! Я просто обожнюю створювати ловці сонця у себе в кімнаті – це так заліпательно і дарує купу позитиву! ✨ Мої роботи – це не просто прикраси, а справжні круті штучки, які перетворюють звичайне світло на щось неймовірне. Кайфую від кожного моменту, коли сонечко ловить мої кристали! 🌈" data-en="My name is Eva, and I'm 11! I absolutely love creating suncatchers in my room – it's so captivating and brings a lot of positivity! ✨ My creations are not just decorations; they are truly cool gadgets that transform ordinary light into something incredible. I enjoy every moment when the sun catches my crystals! 🌈">
+                Мене звати Єва, і мені 11! Я просто обожнюю створювати ловці сонця у себе в кімнаті – це так заліпательно і дарує купу позитиву! ✨ Мої роботи – це не просто прикраси, а справжні круті штучки, які перетворюють звичайне світло на щось неймовірне. Кайфую від кожного моменту, коли сонечко ловить мої кристали! 🌈
+            </p>
+        </section>
+
+        <section>
+            <h2 data-uk="Мої роботи 💖" data-en="My Creations 💖">Мої роботи 💖</h2>
+            <div class="gallery">
+                <a href="veselka-mrii.html" class="gallery-item">
+                    <img src="veselka-mrii.jpg" alt="Ловець сонця Веселка Мрії">
+                    <div class="item-info">
+                        <h3 data-uk="Веселка Мрії" data-en="Rainbow Dreams">Веселка Мрії</h3>
+                        <p class="price" data-uk="180 грн" data-en="180 UAH">180 грн</p>
+                    </div>
+                </a>
+
+                <a href="misyachne-siaivo.html" class="gallery-item">
+                    <img src="misyachne-siaivo.jpg" alt="Ловець сонця Місячне Сяйво">
+                    <div class="item-info">
+                        <h3 data-uk="Місячне Сяйво" data-en="Moonlit Radiance">Місячне Сяйво</h3>
+                        <p class="price" data-uk="150 грн" data-en="150 UAH">150 грн</p>
+                    </div>
+                </a>
+
+                <a href="kryshtaleva-nizhnist.html" class="gallery-item">
+                    <img src="kryshtaleva-nizhnist.jpg" alt="Ловець сонця Кришталева Ніжність">
+                    <div class="item-info">
+                        <h3 data-uk="Кришталева Ніжність" data-en="Crystal Tenderness">Кришталева Ніжність</h3>
+                        <p class="price" data-uk="170 грн" data-en="170 UAH">170 грн</p>
+                    </div>
+                </a>
+
+                <a href="kolibri-svitla.html" class="gallery-item">
+                    <img src="kolibri-svitla.jpg" alt="Ловець сонця Колібрі Світла">
+                    <div class="item-info">
+                        <h3 data-uk="Колібрі Світла" data-en="Hummingbird of Light">Колібрі Світла</h3>
+                        <p class="price" data-uk="190 грн" data-en="190 UAH">190 грн</p>
+                    </div>
+                </a>
+
+                <a href="sonce-v-doloniah.html" class="gallery-item">
+                    <img src="sonce-v-doloniah.jpg" alt="Ловець сонця Сонце в Долонях">
+                    <div class="item-info">
+                        <h3 data-uk="Сонце в Долонях" data-en="Sun in the Palms">Сонце в Долонях</h3>
+                        <p class="price" data-uk="200 грн" data-en="200 UAH">200 грн</p>
+                    </div>
+                </a>
+
+                <a href="derevo-zhyttia.html" class="gallery-item">
+                    <img src="derevo-zhyttia.jpg" alt="Ловець сонця Дерево Життя">
+                    <div class="item-info">
+                        <h3 data-uk="Дерево Життя" data-en="Tree of Life">Дерево Життя</h3>
+                        <p class="price" data-uk="160 грн" data-en="160 UAH">160 грн</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 data-uk="Що таке ловець сонця? 🤔" data-en="What is a Suncatcher? 🤔">Що таке ловець сонця? 🤔</h2>
+            <p data-uk="Всі чули про ловців снів, які ловлять погані сни... Але ж це минуле століття! 😴 Сьогодні в тренді ловці сонця! ☀️ Це твій персональний вибух кольорів і світла прямо в кімнаті. ✨ Коли сонячний промінь доторкається до кристалів, вони розсипають по стінах тисячі райдужних зайчиків, створюючи справжню дискотеку! 🌈 Це як магія, яку можна потримати в руках! Хочеш, щоб твоя кімната ожила? Тоді тобі точно потрібен ловець сонця! 😉" data-en="Everyone's heard of dreamcatchers that catch bad dreams... but that's so last century! 😴 Today, suncatchers are trending! ☀️ It's your personal explosion of colors and light right in your room. ✨ When a sunbeam touches the crystals, they scatter thousands of rainbow reflections across the walls, creating a real disco party! 🌈 It's like magic you can hold in your hands! Want your room to come alive? Then you definitely need a suncatcher! 😉">
+                Всі чули про ловців снів, які ловлять погані сни... Але ж це минуле століття! 😴 Сьогодні в тренді ловці сонця! ☀️ Це твій персональний вибух кольорів і світла прямо в кімнаті. ✨ Коли сонячний промінь доторкається до кристалів, вони розсипають по стінах тисячі райдужних зайчиків, створюючи справжню дискотеку! 🌈 Це як магія, яку можна потримати в руках! Хочеш, щоб твоя кімната ожила? Тоді тобі точно потрібен ловець сонця! 😉
+            </p>
+        </section>
+    </div>
+
+    <div class="button-container">
+        <a href="https://t.me/suncatch" target="_blank" class="telegram-btn" data-uk="Замовити свою магію тут! 💌" data-en="Order your magic here! 💌">
+            Замовити свою магію тут! 💌
+        </a>
+    </div>
+
+    <footer>
+        <p data-uk="&copy; 2025 Eva's Suncatchers. Всі права захищено." data-en="&copy; 2025 Eva's Suncatchers. All Rights Reserved.">&copy; 2025 Eva's Suncatchers. Всі права захищено.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const elementsToTranslate = document.querySelectorAll('[data-uk], [data-en], title');
+
+            function setLanguage(lang) {
+                document.documentElement.lang = lang;
+
+                elementsToTranslate.forEach(element => {
+                    if (element.tagName === 'TITLE') {
+                        element.textContent = element.getAttribute(`data-${lang}`);
+                    } else if (element.hasAttribute(`data-${lang}`)) {
+                        element.textContent = element.getAttribute(`data-${lang}`);
+                    }
+                });
+
+                langButtons.forEach(btn => {
+                    if (btn.dataset.lang === lang) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                localStorage.setItem('selectedLang', lang);
+            }
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    setLanguage(button.dataset.lang);
+                });
+            });
+
+            const savedLang = localStorage.getItem('selectedLang') || 'uk';
+            setLanguage(savedLang);
+        });
+    </script>
+
+</body>
+</html>
